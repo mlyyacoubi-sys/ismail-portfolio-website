@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
+import Reveal from "../components/Reveal";
 import { projects } from "../data/portfolio";
 
 export const metadata: Metadata = {
@@ -19,7 +20,11 @@ export default function ProjectsPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 lg:px-10">
         <div className="space-y-14">
           {projects.map((project, i) => (
-            <article key={project.title} className="border border-line">
+            <Reveal
+              key={project.title}
+              delay={i * 0.06}
+              className="card-shine border border-line transition-colors duration-300 hover:border-brass/40"
+            >
               <div className="grid gap-8 p-8 lg:grid-cols-[1fr_1fr] lg:p-10">
                 <div>
                   <p className="text-xs uppercase tracking-[0.15em] text-brass">
@@ -61,7 +66,7 @@ export default function ProjectsPage() {
                   </div>
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>

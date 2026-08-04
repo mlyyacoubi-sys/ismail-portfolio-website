@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GraduationCap, Award, Languages as LanguagesIcon } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
+import Reveal from "../components/Reveal";
 import { summary, education, certifications, languages } from "../data/portfolio";
 
 export const metadata: Metadata = {
@@ -27,13 +28,17 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10">
           <SectionHeading index="02" title="Education" />
           <div className="grid gap-6 md:grid-cols-3">
-            {education.map((item) => (
-              <div key={item.degree} className="border border-line p-6">
+            {education.map((item, i) => (
+              <Reveal
+                key={item.degree}
+                delay={i * 0.08}
+                className="card-shine border border-line p-6 transition-colors duration-300 hover:border-brass/40"
+              >
                 <GraduationCap className="text-brass" size={24} />
                 <p className="mt-4 font-display text-lg text-ink">{item.degree}</p>
                 <p className="mt-2 text-sm text-slate">{item.institution}</p>
                 <p className="mt-1 text-sm uppercase tracking-[0.1em] text-brass">{item.year}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -42,15 +47,19 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 lg:px-10">
         <SectionHeading index="03" title="Certifications & Affiliations" />
         <div className="grid gap-6 md:grid-cols-2">
-          {certifications.map((cert) => (
-            <div key={cert.name} className="flex items-start gap-4 border border-line p-6">
+          {certifications.map((cert, i) => (
+            <Reveal
+              key={cert.name}
+              delay={i * 0.08}
+              className="card-shine flex items-start gap-4 border border-line p-6 transition-colors duration-300 hover:border-brass/40"
+            >
               <Award className="mt-1 shrink-0 text-brass" size={24} />
               <div>
                 <p className="font-display text-lg text-ink">{cert.name}</p>
                 <p className="mt-1 text-sm text-slate">{cert.issuer}</p>
                 <p className="mt-1 text-sm uppercase tracking-[0.1em] text-brass">{cert.year}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -59,14 +68,18 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10">
           <SectionHeading index="04" title="Languages & Cultural Competencies" />
           <div className="grid gap-6 sm:grid-cols-3">
-            {languages.map((lang) => (
-              <div key={lang.name} className="flex items-start gap-3 border border-line p-6">
+            {languages.map((lang, i) => (
+              <Reveal
+                key={lang.name}
+                delay={i * 0.08}
+                className="card-shine flex items-start gap-3 border border-line p-6 transition-colors duration-300 hover:border-brass/40"
+              >
                 <LanguagesIcon className="mt-1 shrink-0 text-brass" size={22} />
                 <div>
                   <p className="font-display text-lg text-ink">{lang.name}</p>
                   <p className="mt-1 text-sm text-slate">{lang.level}</p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
           <p className="mt-6 text-sm text-slate">

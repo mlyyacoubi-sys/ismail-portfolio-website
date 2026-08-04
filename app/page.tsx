@@ -7,6 +7,9 @@ import { Monogram } from "./components/Logo";
 import TiltPortrait from "./components/TiltPortrait";
 import Counter from "./components/Counter";
 import ParallaxLayer from "./components/ParallaxLayer";
+import SplitText from "./components/SplitText";
+import MagneticButton from "./components/MagneticButton";
+import GoldParticles from "./components/GoldParticles";
 
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
@@ -29,6 +32,7 @@ export default function Home() {
         >
           <Monogram ring={false} className="h-[26rem] w-[26rem] text-paper/[0.035]" />
         </ParallaxLayer>
+        <GoldParticles count={22} />
 
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:px-10 lg:py-28">
           <div>
@@ -38,31 +42,33 @@ export default function Home() {
                 {personal.location} &middot; Available for Senior Roles
               </p>
             </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-7 font-display text-4xl uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                {personal.name}
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-4 text-sm uppercase tracking-[0.3em] text-brass-light">
+            <h1 className="mt-7 font-display text-4xl uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              <SplitText text={personal.name} delay={0.1} />
+            </h1>
+            <Reveal delay={0.5}>
+              <p className="text-shimmer mt-4 text-sm uppercase tracking-[0.3em]">
                 {personal.tagline}
               </p>
             </Reveal>
-            <Reveal delay={0.24}>
+            <Reveal delay={0.58}>
               <p className="mt-6 max-w-lg text-paper/70">{heroSummary}</p>
             </Reveal>
-            <Reveal delay={0.32}>
+            <Reveal delay={0.66}>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Link href="/contact" className="btn-ghost btn-ghost-light">
-                  Get in Touch
-                </Link>
-                <Link href="/experience" className="btn-ghost btn-ghost-brass">
-                  View Experience
-                </Link>
+                <MagneticButton>
+                  <Link href="/contact" className="btn-ghost btn-ghost-light">
+                    Get in Touch
+                  </Link>
+                </MagneticButton>
+                <MagneticButton>
+                  <Link href="/experience" className="btn-ghost btn-ghost-brass">
+                    View Experience
+                  </Link>
+                </MagneticButton>
               </div>
             </Reveal>
 
-            <Reveal delay={0.4}>
+            <Reveal delay={0.74}>
               <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-paper/10 pt-8 sm:grid-cols-4">
                 {heroStats.map((stat) => (
                   <div key={stat.label}>
@@ -91,8 +97,8 @@ export default function Home() {
       <Marquee />
 
       <section className="mx-auto max-w-6xl px-6 py-24 lg:px-10">
-        <div className="grid gap-10 md:grid-cols-3">
-          <Reveal className="flex gap-4">
+        <div className="grid gap-6 md:grid-cols-3">
+          <Reveal className="card-shine flex gap-4 border border-line p-6 transition-colors duration-300 hover:border-brass/40">
             <ShieldCheck className="mt-1 shrink-0 text-brass" size={28} />
             <div>
               <h3 className="font-display text-lg uppercase tracking-wide text-ink">Regulatory Excellence</h3>
@@ -101,7 +107,7 @@ export default function Home() {
               </p>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="flex gap-4">
+          <Reveal delay={0.1} className="card-shine flex gap-4 border border-line p-6 transition-colors duration-300 hover:border-brass/40">
             <TrendingUp className="mt-1 shrink-0 text-brass" size={28} />
             <div>
               <h3 className="font-display text-lg uppercase tracking-wide text-ink">Measurable Transformation</h3>
@@ -110,7 +116,7 @@ export default function Home() {
               </p>
             </div>
           </Reveal>
-          <Reveal delay={0.2} className="flex gap-4">
+          <Reveal delay={0.2} className="card-shine flex gap-4 border border-line p-6 transition-colors duration-300 hover:border-brass/40">
             <Users className="mt-1 shrink-0 text-brass" size={28} />
             <div>
               <h3 className="font-display text-lg uppercase tracking-wide text-ink">Executive Alignment</h3>
@@ -138,7 +144,7 @@ export default function Home() {
             <div className="grid grid-cols-3 divide-x divide-paper/10 border-y border-paper/10">
               {languages.map((lang, i) => (
                 <Reveal key={lang.name} delay={i * 0.1} className="px-4 py-8 text-center sm:px-8">
-                  <p className="font-display text-4xl text-brass-light sm:text-5xl">
+                  <p className="text-shimmer font-display text-4xl sm:text-5xl">
                     {lang.name.slice(0, 2).toUpperCase()}
                   </p>
                   <p className="mt-3 text-xs uppercase tracking-[0.15em] text-paper">{lang.name}</p>
@@ -164,7 +170,7 @@ export default function Home() {
               <Reveal
                 key={project.title}
                 delay={i * 0.1}
-                className="group bg-white transition-all duration-300 hover:-translate-y-1"
+                className="card-shine group border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brass/40 hover:shadow-xl hover:shadow-ink/5"
               >
                 <div className="border-t-2 border-ink pt-6 transition-colors group-hover:border-brass">
                   <p className="text-xs uppercase tracking-[0.15em] text-brass">
@@ -187,10 +193,12 @@ export default function Home() {
           </div>
 
           <div className="mt-14 flex justify-center">
-            <Link href="/projects" className="btn-ghost btn-ghost-dark">
-              All Projects
-              <ArrowUpRight size={14} />
-            </Link>
+            <MagneticButton>
+              <Link href="/projects" className="btn-ghost btn-ghost-dark">
+                All Projects
+                <ArrowUpRight size={14} />
+              </Link>
+            </MagneticButton>
           </div>
         </div>
       </section>

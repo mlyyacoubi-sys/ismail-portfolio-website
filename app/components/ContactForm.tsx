@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { personal } from "../data/portfolio";
+import MagneticButton from "./MagneticButton";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -58,10 +59,12 @@ export default function ContactForm() {
           className="mt-2 w-full border border-line bg-white px-4 py-3 text-ink outline-none focus:border-brass"
         />
       </div>
-      <button type="submit" className="btn-ghost btn-ghost-dark">
-        Send Message
-        <Send size={16} />
-      </button>
+      <MagneticButton>
+        <button type="submit" className="btn-ghost btn-ghost-dark">
+          Send Message
+          <Send size={16} />
+        </button>
+      </MagneticButton>
       <p className="text-xs text-slate">
         Opens your email client with this message pre-filled, addressed to {personal.email}.
       </p>

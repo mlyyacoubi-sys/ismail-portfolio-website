@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import PageHero from "../components/PageHero";
+import Reveal from "../components/Reveal";
 import { experiences } from "../data/portfolio";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default function ExperiencePage() {
       <section className="mx-auto max-w-6xl px-6 py-20 lg:px-10">
         <div className="space-y-16">
           {experiences.map((exp, i) => (
-            <div key={exp.company} className="grid gap-8 lg:grid-cols-[280px_1fr]">
+            <Reveal key={exp.company} delay={i * 0.1} className="grid gap-8 lg:grid-cols-[280px_1fr]">
               <div>
                 <p className="font-display text-2xl text-ink">{exp.company}</p>
                 <p className="mt-1 flex items-center gap-2 text-sm text-slate">
@@ -50,7 +51,7 @@ export default function ExperiencePage() {
                   <div className="mt-4 border-b border-line" />
                 </div>
               )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
