@@ -4,7 +4,7 @@ import { personal, summary, heroStats, experiences, projects, languages } from "
 import Reveal from "./components/Reveal";
 import Marquee from "./components/Marquee";
 import { Monogram } from "./components/Logo";
-import TiltPortrait from "./components/TiltPortrait";
+import Portrait from "./components/Portrait";
 import Counter from "./components/Counter";
 import ParallaxLayer from "./components/ParallaxLayer";
 import SplitText from "./components/SplitText";
@@ -32,9 +32,9 @@ export default function Home() {
         >
           <Monogram ring={false} className="h-[26rem] w-[26rem] text-paper/[0.035]" />
         </ParallaxLayer>
-        <GoldParticles count={22} />
+        <GoldParticles count={10} />
 
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:px-10 lg:py-28">
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-10 lg:py-28">
           <div>
             <Reveal>
               <p className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-brass-light">
@@ -84,8 +84,8 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.2} y={0} className="lg:mt-14">
-            <TiltPortrait
+          <Reveal delay={0.2} y={0}>
+            <Portrait
               src="/images/ismail-yacoubi-portrait.png"
               alt={personal.name}
               caption="CBAP® · PMP® Certified"

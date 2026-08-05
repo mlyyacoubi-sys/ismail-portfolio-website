@@ -5,7 +5,6 @@ import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import PageTransition from "./components/PageTransition";
-import CustomCursor from "./components/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
-        <CustomCursor />
         <ScrollProgress />
         <Navigation />
         <main className="flex-1">
